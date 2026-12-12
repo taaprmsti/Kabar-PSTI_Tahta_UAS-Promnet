@@ -87,7 +87,8 @@
 
     <!-- Bar Pencarian & Filter Data -->
     <div class="p-4 mb-6 bg-white rounded-lg shadow-xs dark:bg-gray-800">
-        <form action="{{ route('mahasiswa.dashboard') }}" method="GET" class="grid gap-3 md:grid-cols-12 md:items-center">
+        <form action="{{ route('mahasiswa.dashboard') }}" method="GET" style="gap: 12px;"
+            class="grid md:grid-cols-12 md:items-center">
             <div class="md:col-span-6">
                 <input type="text" name="search" value="{{ request('search') }}"
                     placeholder="Cari judul, kategori, atau isi laporan..."
@@ -102,7 +103,7 @@
                     <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
                 </select>
             </div>
-            <div class="flex gap-2 md:col-span-3">
+            <div class="flex md:col-span-3" style="gap: 8px;">
                 <button type="submit"
                     class="w-full px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                     Cari
@@ -188,9 +189,9 @@
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-sm whitespace-nowrap">
-                                <div class="flex flex-col gap-2">
+                                <div class="flex flex-col" style="gap: 8px;">
                                     @if ($laporan->status === 'menunggu')
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex items-center" style="gap: 8px;">
                                             <a href="{{ route('mahasiswa.laporan.edit', $laporan->id) }}"
                                                 class="px-3 py-1 text-xs font-medium text-white bg-blue-600 rounded hover:bg-blue-700">
                                                 Edit
@@ -227,5 +228,51 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($laporans instanceof \Illuminate\Pagination\LengthAwarePaginator && $laporans->hasPages())
+            <div style="gap: 12px;"
+                class="flex flex-col items-center justify-between px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 border-t sm:flex-row dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                <span>
+                    Menampilkan {{ $laporans->firstItem() }}–{{ $laporans->lastItem() }} dari {{ $laporans->total() }} laporan
+                </span>
+
+                <nav aria-label="Navigasi halaman" class="flex flex-wrap items-center" style="gap: 8px;">
+                    @if ($laporans->onFirstPage())
+                        <span class="px-3 py-1 text-gray-400 bg-gray-100 rounded-md cursor-not-allowed dark:bg-gray-700">
+                            &laquo; Prev
+                        </span>
+                    @else
+                        <a href="{{ $laporans->previousPageUrl() }}"
+                            class="px-3 py-1 text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600">
+                            &laquo; Prev
+                        </a>
+                    @endif
+
+                    @foreach ($laporans->getUrlRange(1, $laporans->lastPage()) as $page => $url)
+                        @if ($page == $laporans->currentPage())
+                            <span class="px-3 py-1 text-white bg-purple-600 rounded-md">
+                                {{ $page }}
+                            </span>
+                        @else
+                            <a href="{{ $url }}"
+                                class="px-3 py-1 text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600">
+                                {{ $page }}
+                            </a>
+                        @endif
+                    @endforeach
+
+                    @if ($laporans->hasMorePages())
+                        <a href="{{ $laporans->nextPageUrl() }}"
+                            class="px-3 py-1 text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600">
+                            Next &raquo;
+                        </a>
+                    @else
+                        <span class="px-3 py-1 text-gray-400 bg-gray-100 rounded-md cursor-not-allowed dark:bg-gray-700">
+                            Next &raquo;
+                        </span>
+                    @endif
+                </nav>
+            </div>
+        @endif
     </div>
 @endsection

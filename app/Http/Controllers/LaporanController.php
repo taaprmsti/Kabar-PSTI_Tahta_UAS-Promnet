@@ -29,7 +29,7 @@ class LaporanController extends Controller
             $query->where('status', $status);
         }
 
-        $laporans = $query->latest()->get();
+        $laporans = $query->latest()->paginate(5)->withQueryString();
 
         $totalLaporan = Laporan::where('user_id', $userId)->count();
         $laporanMenunggu = Laporan::where('user_id', $userId)->where('status', 'menunggu')->count();
@@ -159,7 +159,7 @@ class LaporanController extends Controller
             $query->where('status', $status);
         }
 
-        $laporans = $query->latest()->get();
+        $laporans = $query->latest()->paginate(5)->withQueryString();
 
         $totalLaporan = Laporan::count();
         $laporanMenunggu = Laporan::where('status', 'menunggu')->count();
