@@ -209,12 +209,6 @@
                                     @else
                                         <span class="text-xs text-gray-400 italic">Terkunci (Sudah Diproses)</span>
                                     @endif
-
-                                    <a href="https://wa.me/?text={{ $pesanWaMhs }}" target="_blank" rel="noopener noreferrer"
-                                        style="background-color: #16a34a; color: #ffffff;"
-                                        class="inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold leading-4 rounded-lg hover:opacity-90 focus:outline-none">
-                                        Eskalasi WA &rarr;
-                                    </a>
                                 </div>
                             </td>
                         </tr>

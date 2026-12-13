@@ -82,7 +82,10 @@ class LaporanController extends Controller
             return redirect()->route('mahasiswa.dashboard')->with('error', 'Laporan tidak dapat diedit.');
         }
 
-        return view('mahasiswa.edit-laporan', compact('laporan'));
+        return view()->file(
+            resource_path('views/mahasiswa/edit.laporan.blade.php'),
+            compact('laporan')
+        );
     }
 
     public function update(Request $request, Laporan $laporan)

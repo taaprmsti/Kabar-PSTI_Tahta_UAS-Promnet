@@ -188,12 +188,6 @@
                             </td>
                             <td class="px-4 py-3 text-sm whitespace-nowrap">
                                 <div class="flex flex-col" style="gap: 8px;">
-                                    <a href="https://wa.me/?text={{ $pesanWa }}" target="_blank" rel="noopener noreferrer"
-                                        style="background-color: #16a34a; color: #ffffff;"
-                                        class="inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold leading-4 rounded-lg hover:opacity-90 focus:outline-none">
-                                        Eskalasi WA &rarr;
-                                    </a>
-
                                     <form action="{{ route('admin.laporan.destroy', $laporan->id) }}" method="POST"
                                         onsubmit="return confirm('Yakin ingin menghapus laporan ini secara permanen?');">
                                         @csrf
