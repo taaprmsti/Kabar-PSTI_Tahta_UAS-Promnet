@@ -210,7 +210,6 @@
                 </tbody>
             </table>
         </div>
-
         @if ($laporans instanceof \Illuminate\Pagination\LengthAwarePaginator && $laporans->hasPages())
             <div style="gap: 12px;"
                 class="flex flex-col items-center justify-between px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 border-t sm:flex-row dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
